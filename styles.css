@@ -330,3 +330,17 @@
 @media (max-width: 850px) {
   .tariff-contact-break { display: none; }
 }
+
+@media (min-width: 1024px) {
+  .call-price-inclusions {
+    display: block;
+    columns: 2;
+    column-gap: 36px;
+  }
+  .call-price-inclusions li { break-inside: avoid; }
+  .call-price-inclusions li + li { margin-top: 12px; }
+  .call-price-inclusions li:nth-child(4) {
+    break-before: column;
+    margin-top: 0;
+  }
+}
