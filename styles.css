@@ -318,8 +318,18 @@
 .crew-call {
   padding: clamp(24px, 5vw, 55px);
   border-radius: 24px;
-  background: #eaf5f8 url("med-hero-background.webp") center top / auto calc(100% + 4px) no-repeat;
+  background: linear-gradient(90deg, #fff 0%, #fffffff5 38%, #ffffff00 67%),
+    #f6f7f8 url("rnch-ambulance-banner.jpg") right center / cover no-repeat;
   color: var(--ink);
+}
+.crew-call-copy { max-width: 54%; }
+.crew-call-lead { margin: 0 0 16px; }
+@media (max-width: 700px) {
+  .crew-call {
+    padding-top: 205px;
+    background: #f6f7f8 url("rnch-ambulance-banner.jpg") 91% top / auto 180px no-repeat;
+  }
+  .crew-call-copy { max-width: none; }
 }
 .crew-call-hours { margin-bottom: 20px; font-size: 1.125rem; font-weight: 700; }
 .crew-call h2 { margin-bottom: 12px; font-size: clamp(1.75rem, 3.5vw, 2.75rem); }
