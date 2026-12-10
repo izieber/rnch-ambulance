@@ -203,7 +203,7 @@
 
 @media (max-width: 600px) {
   .hero {
-    background: #d8eef3 url("med-hero-background.webp") left center / cover no-repeat;
+    background: #d8eef3 url("med-hero-background.webp") left top / auto calc(100% + 4px) no-repeat;
     color: var(--ink);
   }
   .hero .eyebrow.light, .hero-lead, .hero-facts span { color: var(--ink); }
