@@ -342,3 +342,33 @@
 }
 
 
+
+.crew-section + .ambulance-reviews { padding-top: 0; }
+.ambulance-reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.ambulance-review {
+  margin: 0;
+  padding: clamp(18px, 2.4vw, 28px);
+  border-radius: 16px;
+  background: #f0f6fc;
+}
+.ambulance-review figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 12px;
+  color: var(--ink);
+}
+.ambulance-review figcaption span { color: var(--muted); font-size: .875rem; }
+.ambulance-review-stars { margin: 6px 0 10px; color: #825600; letter-spacing: .12em; }
+.ambulance-review blockquote { margin: 0; line-height: 1.6; }
+@media (max-width: 900px) {
+  .ambulance-reviews-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .ambulance-reviews-grid { grid-template-columns: 1fr; gap: 12px; }
+}
