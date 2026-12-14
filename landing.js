@@ -1,19 +1,35 @@
 'use strict';
 const tariffData={adult:{swao:8000,mkad:12000,near:15000},child:{mkad:15000,near:17000},resus:{mkad:14000,near:17000}};
-let currentTeam='adult';
-const locationField=document.getElementById('location');
-function updateEstimate(){
- const team=tariffData[currentTeam],swaoOption=locationField.querySelector('[value="swao"]');
- swaoOption.disabled=currentTeam!=='adult';
- if(swaoOption.disabled&&locationField.value==='swao')locationField.value='mkad';
- const location=locationField.value,amount=team[location],price=document.getElementById('estimate-price');
- const needsQuote=typeof amount!=='number';
- price.textContent=needsQuote?'По согласованию':new Intl.NumberFormat('ru-RU').format(amount)+' ₽';
- price.classList.toggle('custom-price',needsQuote);
- document.querySelectorAll('[data-team]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.team===currentTeam)));
-}
- document.querySelectorAll('[data-team]').forEach(b=>b.addEventListener('click',()=>{currentTeam=b.dataset.team;updateEstimate();}));
- locationField.addEventListener('change',updateEstimate);updateEstimate();
+const priceFormatter = new Intl.NumberFormat('ru-RU');
+
+document.querySelectorAll('.calculator').forEach(calculator => {
+  const locationField = calculator.querySelector('select');
+  const swaoOption = locationField.querySelector('[value="swao"]');
+  const price = calculator.querySelector('.estimate strong');
+  const teamButtons = calculator.querySelectorAll('[data-team]');
+  let currentTeam = 'adult';
+
+  function updateEstimate() {
+    swaoOption.disabled = currentTeam !== 'adult';
+    if (swaoOption.disabled && locationField.value === 'swao') {
+      locationField.value = 'mkad';
+    }
+
+    const amount = tariffData[currentTeam][locationField.value];
+    const needsQuote = typeof amount !== 'number';
+    price.textContent = needsQuote ? 'По согласованию' : priceFormatter.format(amount) + ' ₽';
+    price.classList.toggle('custom-price', needsQuote);
+    teamButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.team === currentTeam)));
+  }
+
+  teamButtons.forEach(button => button.addEventListener('click', () => {
+    currentTeam = button.dataset.team;
+    updateEstimate();
+  }));
+  locationField.addEventListener('change', updateEstimate);
+  updateEstimate();
+});
+
 // Загружаем фоновый ролик только на широких экранах, когда разрешено движение.
 const heroVideo = document.querySelector('.hero-video');
 const mobileLayout = window.matchMedia('(max-width: 600px)');
