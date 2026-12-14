@@ -55,7 +55,7 @@
 @media(max-width:600px){.service-media-grid{margin-top:36px;row-gap:20px}.coverage-title{font-size:1.8rem}.faq-video-player,.coverage-map-link{border-radius:14px}}
 
 /* Статичная полоса фотографий экипажа: без карусели и прокрутки. */
-.crew-section{padding-bottom:0}
+
 .crew-section h2{margin-bottom:32px}
 .crew-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .crew-photos img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:18px}
@@ -341,4 +341,4 @@
   .repeat-hero .herogrid { padding-top: 204px; }
 }
 
-.crew-section + .repeat-hero { margin-top: clamp(24px, 3.5vw, 48px); }
+
