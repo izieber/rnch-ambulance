@@ -1,5 +1,5 @@
 'use strict';
-const tariffData={adult:{swao:8000,mkad:12000,near:15000},child:{mkad:15000,near:17000},resus:{mkad:14000,near:17000}};
+const tariffData={adult:{swao:8000,mkad:12000,near:17000},child:{mkad:15000,near:17000},resus:{mkad:14000,near:17000}};
 const priceFormatter = new Intl.NumberFormat('ru-RU');
 
 document.querySelectorAll('.calculator').forEach(calculator => {
